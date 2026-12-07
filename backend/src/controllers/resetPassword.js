@@ -31,7 +31,8 @@ const resetPasswordToken = asyncHandler(async (req, res) => {
   //create url
   //  console.log("updatedDetails -> :",updatedDetails)
 
-  const url = `http://localhost:3000/update-password/${token}`;
+  // const url = `http://localhost:3000/update-password/${token}`;
+  const url = `https://ed-tech-platform-mu-mocha.vercel.app/update-password/${token}`;
   //  console.log("generated url -> :",url)
   // send mail containing the url
   await mailSender(email, "Password resetLink", `password reset Link : ${url}`);
