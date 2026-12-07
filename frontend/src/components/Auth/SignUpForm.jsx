@@ -51,7 +51,8 @@ function SignupForm() {
       ...formData,
       accountType,
     }
-
+//  console.log(signupData)
+//  console.log("otp req",formData.email)
     // Setting signup data to state
     // To be used after otp verification
     dispatch(setSignupData(signupData))

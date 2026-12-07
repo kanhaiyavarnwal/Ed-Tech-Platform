@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -46,6 +47,17 @@ app.use("/contact", contactRoutes);
 app.get("/", (req, res) => {
   return res.json(new ApiResponse(202, User, "your server is up running"));
 });
+
+ app.use((err, req, res, next) => {
+  // console.log("ERROR:", err);
+
+  res.status(err.statusCode).json({
+    success: false,
+    message: err.message || "Something went wrong",
+    error: err.error || [],
+  });
+});
+
 cloudinaryConnect();
 connectDb()
   .then(() => {
@@ -56,5 +68,7 @@ connectDb()
   .catch((err) => {
     console.log("facing technical issue in index.js  during runn the port");
   });
+
+
 
 export default app;

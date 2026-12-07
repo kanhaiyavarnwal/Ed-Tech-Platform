@@ -14,6 +14,9 @@ router.post("/sentotp", sentOtp);
 router.post("/signup", signUp);
 router.post("/login", login);
 
+
+
+
 // *********** route for change password
 
 router.post("/changePassword", auth, changePassword);
